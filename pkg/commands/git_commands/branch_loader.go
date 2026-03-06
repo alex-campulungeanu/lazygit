@@ -129,6 +129,7 @@ func (self *BranchLoader) Load(reflogCommits []*models.Commit,
 		if match != nil {
 			branch.UpstreamRemote = match.Remote
 			branch.UpstreamBranch = match.Merge.Short()
+			branch.BranchDescription = strings.TrimSpace(match.Description)
 		}
 
 		// If the branch already existed, take over its BehindBaseBranch value

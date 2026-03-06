@@ -33,6 +33,8 @@ type Branch struct {
 	UpstreamBranch string
 	// subject line in commit message
 	Subject string
+	// Description from git config(branch.<name>.description)
+	BranchDescription string
 	// commit hash
 	CommitHash string
 

@@ -103,6 +103,9 @@ func getBranchDisplayStrings(
 	if len(branchStatus) > 0 {
 		coloredName = fmt.Sprintf("%s %s", coloredName, branchStatus)
 	}
+	if b.BranchDescription != "" {
+		coloredName = fmt.Sprintf("%s %s", coloredName, style.FgCyan.Sprint("("+b.BranchDescription+")"))
+	}
 
 	recencyColor := style.FgCyan
 	if b.Recency == "  *" {
